@@ -10,18 +10,27 @@ const Book = ({ book }) => {
   const mountedRef = useRef(true);
 
   useEffect(() => {
+    // reset the image when the book changes
+    setImg(null);
+
+    // keeps track of whether this component is still active
+    let isMounted = true;
+
     const image = new Image();
     image.src = book.url;
+
     image.onload = () => {
       setTimeout(() => {
-        if (mountedRef.current) {
+        // only update the image if the component is still active
+        if (isMounted) {
           setImg(image);
         }
       }, 300);
     };
+
     return () => {
-      // When the component unmounts
-      mountedRef.current = false;
+      // prevents React from updating state after the component is gone
+      isMounted = false;
     };
   }, [book.url]);
 
